@@ -116,11 +116,20 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-slate-400 sm:flex-row">
-          <p>
+        <div className="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-8 text-xs text-slate-400 md:flex-row">
+          <p className="text-center md:text-left">
             &copy; {currentYear} {BUSINESS.name}. All rights reserved.
           </p>
-          <p className="text-center sm:text-right">
+          <p className="text-center">
+            Created by:{" "}
+            <a
+              href="mailto:bentilowususamuel@gmail.com"
+              className="font-semibold text-white transition-colors hover:text-brand-red hover:underline"
+            >
+              JBen Consultant
+            </a>
+          </p>
+          <p className="text-center md:text-right">
             CCTV Camera Installation &middot; Electric Fence Installation &middot; Automated Gate Installation
           </p>
         </div>
