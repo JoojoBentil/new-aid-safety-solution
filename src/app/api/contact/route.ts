@@ -5,6 +5,7 @@ interface ContactPayload {
   phone?: string;
   email?: string;
   service?: string;
+  subject?: string;
   location?: string;
   message?: string;
 }
@@ -26,7 +27,7 @@ export async function POST(request: Request) {
   const phone = body.phone?.trim() ?? "";
   const email = body.email?.trim() ?? "";
   const service = body.service?.trim() ?? "";
-  const location = body.location?.trim() ?? "";
+  const subject = (body.subject ?? body.location ?? "").trim();
   const message = body.message?.trim() ?? "";
 
   if (fullName.length < 2) {
@@ -41,8 +42,8 @@ export async function POST(request: Request) {
   if (!service) {
     errors.service = "Please select a service.";
   }
-  if (location.length < 2) {
-    errors.location = "Please enter the property location.";
+  if (subject.length < 3) {
+    errors.subject = "Please enter a short subject for your enquiry.";
   }
   if (message.length < 10) {
     errors.message = "Please enter a message of at least 10 characters.";
@@ -68,7 +69,7 @@ export async function POST(request: Request) {
           phone,
           email: email || null,
           service,
-          location,
+          subject,
           message,
         }),
       });

@@ -1,6 +1,13 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, MessageCircle, MapPin, Mail, ArrowRight } from "lucide-react";
+import {
+  Phone,
+  MessageCircle,
+  MapPin,
+  Mail,
+  ArrowRight,
+  Instagram,
+} from "lucide-react";
 import { BUSINESS, NAV_LINKS, SERVICES } from "@/lib/constants";
 import { buildWhatsAppUrl, getServiceWhatsAppMessage } from "@/lib/whatsapp";
 import { BrandLogo } from "./BrandLogo";
@@ -43,6 +50,15 @@ export function Footer() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <Link
+                  href="/faq"
+                  className="inline-flex items-center gap-1.5 text-sm text-slate-300 transition-colors hover:text-white"
+                >
+                  <ArrowRight className="h-3.5 w-3.5 text-brand-red" />
+                  FAQ
+                </Link>
+              </li>
               <li>
                 <Link
                   href="/quote"
@@ -103,13 +119,36 @@ export function Footer() {
                   <span>WhatsApp ({BUSINESS.whatsappDisplay})</span>
                 </a>
               </li>
-              <li className="flex items-start gap-2.5 text-slate-400">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                <span>{BUSINESS.placeholders.address}</span>
+              <li>
+                <a
+                  href={BUSINESS.emailHref}
+                  className="inline-flex items-center gap-2.5 font-semibold text-white transition-colors hover:text-slate-200 hover:underline"
+                >
+                  <Mail className="h-4 w-4 shrink-0 text-brand-red" />
+                  <span>{BUSINESS.email}</span>
+                </a>
               </li>
-              <li className="flex items-start gap-2.5 text-slate-400">
-                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />
-                <span>{BUSINESS.placeholders.email}</span>
+              <li>
+                <a
+                  href={BUSINESS.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 font-semibold text-pink-300 transition-colors hover:text-pink-200 hover:underline"
+                >
+                  <Instagram className="h-4 w-4 shrink-0" />
+                  <span>Instagram ({BUSINESS.instagramHandle})</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={BUSINESS.mapsUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-start gap-2.5 text-slate-200 transition-colors hover:text-white hover:underline"
+                >
+                  <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-red" />
+                  <span>{BUSINESS.address}</span>
+                </a>
               </li>
             </ul>
           </div>

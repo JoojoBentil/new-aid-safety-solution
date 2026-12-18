@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, Phone, ShieldCheck } from "lucide-react";
+import { Instagram, Mail, Menu, Phone, ShieldCheck } from "lucide-react";
 import { BUSINESS, NAV_LINKS } from "@/lib/constants";
 import { BrandLogo } from "./BrandLogo";
 import { MobileMenu } from "./MobileMenu";
@@ -23,7 +23,29 @@ export function Navbar() {
             <span className="tracking-wide uppercase">{BUSINESS.tagline}</span>
           </div>
           <div className="flex items-center gap-5">
-            <span className="text-white/70">Call our team:</span>
+            <a
+              href={BUSINESS.instagramUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Follow New Aid Safety Solution on Instagram"
+              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-slate-200"
+            >
+              <Instagram className="h-3.5 w-3.5 text-brand-red" />
+              <span>{BUSINESS.instagramHandle}</span>
+            </a>
+            <span className="text-white/30" aria-hidden="true">
+              |
+            </span>
+            <a
+              href={BUSINESS.emailHref}
+              className="inline-flex items-center gap-1.5 font-semibold text-white transition-colors hover:text-slate-200"
+            >
+              <Mail className="h-3.5 w-3.5 text-brand-red" />
+              {BUSINESS.email}
+            </a>
+            <span className="text-white/30" aria-hidden="true">
+              |
+            </span>
             {BUSINESS.phones.map((phone) => (
               <a
                 key={phone.display}

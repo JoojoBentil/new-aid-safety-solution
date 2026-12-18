@@ -7,7 +7,9 @@ interface QuotePayload {
   service?: string;
   propertyType?: string;
   location?: string;
+  preferredDate?: string;
   description?: string;
+  serviceDetails?: Record<string, string | undefined>;
 }
 
 export async function POST(request: Request) {
@@ -29,10 +31,12 @@ export async function POST(request: Request) {
   const service = body.service?.trim() ?? "";
   const propertyType = body.propertyType?.trim() ?? "";
   const location = body.location?.trim() ?? "";
+  const preferredDate = body.preferredDate?.trim() ?? "";
   const description = body.description?.trim() ?? "";
+  const serviceDetails = body.serviceDetails ?? {};
 
   if (customerName.length < 2) {
-    errors.customerName = "Please enter your name.";
+    errors.customerName = "Please enter your full name.";
   }
   if (phone.replace(/\D/g, "").length < 8) {
     errors.phone = "Please enter a valid phone number.";
@@ -76,6 +80,8 @@ export async function POST(request: Request) {
           service,
           propertyType,
           location,
+          preferredDate: preferredDate || null,
+          serviceDetails,
           description,
         }),
       });

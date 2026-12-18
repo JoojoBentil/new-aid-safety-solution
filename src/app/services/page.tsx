@@ -5,12 +5,11 @@ import Link from "next/link";
 import {
   CheckCircle2,
   ArrowRight,
-  MessageCircle,
   ShieldCheck,
 } from "lucide-react";
 import { SERVICES } from "@/lib/constants";
-import { buildWhatsAppUrl, getServiceWhatsAppMessage } from "@/lib/whatsapp";
 import { CTASection } from "@/components/CTASection";
+import { WhatsAppServiceButton } from "@/components/WhatsAppServiceButton";
 
 export const metadata: Metadata = {
   title: "Security Services",
@@ -63,9 +62,6 @@ export default function ServicesPage() {
       <div className="divide-y divide-slate-200 dark:divide-slate-800">
         {SERVICES.map((service, index) => {
           const isReversed = index % 2 === 1;
-          const whatsappHref = buildWhatsAppUrl(
-            getServiceWhatsAppMessage(service.title)
-          );
 
           return (
             <section
@@ -151,15 +147,12 @@ export default function ServicesPage() {
                         Request a Quote
                         <ArrowRight className="h-4 w-4" />
                       </Link>
-                      <a
-                        href={whatsappHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-emerald-600/25 bg-emerald-50 px-5 py-3.5 text-sm font-semibold text-emerald-800 transition-colors hover:bg-emerald-100 dark:border-emerald-500/30 dark:bg-emerald-950/50 dark:text-emerald-300 dark:hover:bg-emerald-900/50"
-                      >
-                        <MessageCircle className="h-4 w-4" />
-                        Enquire on WhatsApp
-                      </a>
+                      <WhatsAppServiceButton
+                        service={service.title}
+                        label="Enquire on WhatsApp"
+                        variant="subtle"
+                        size="md"
+                      />
                     </div>
                   </div>
                 </div>

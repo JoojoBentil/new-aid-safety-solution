@@ -1,9 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
-import { HeroSection } from "@/components/HeroSection";
-import { ServicesSection } from "@/components/ServicesSection";
-import { WhyChooseUs } from "@/components/WhyChooseUs";
+import { PremiumHero } from "@/components/PremiumHero";
+import { ServiceHighlights } from "@/components/ServiceHighlights";
+import { TrustSection } from "@/components/TrustSection";
+import { InstallationProcess } from "@/components/InstallationProcess";
 import { ProjectGallery } from "@/components/ProjectGallery";
+import { FAQAccordion } from "@/components/FAQAccordion";
 import { CTASection } from "@/components/CTASection";
 
 export const metadata: Metadata = {
@@ -15,9 +17,10 @@ export const metadata: Metadata = {
 export default function HomePage() {
   return (
     <>
-      <HeroSection />
-      <ServicesSection />
-      <WhyChooseUs />
+      <PremiumHero />
+      <ServiceHighlights />
+      <TrustSection />
+      <InstallationProcess />
 
       {/* Our Projects Overview */}
       <section
@@ -45,6 +48,7 @@ export default function HomePage() {
         </div>
       </section>
 
+      <FAQAccordion />
       <CTASection />
     </>
   );

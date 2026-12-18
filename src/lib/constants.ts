@@ -5,14 +5,22 @@ export const BUSINESS = {
   description:
     "New Aid Safety Solution provides security technology solutions, helping homes, offices, businesses, and other properties improve their safety through modern security installations.",
   phones: [
-    { display: "0242559556", href: "tel:0242559556", label: "Primary Line" },
+    { display: "0242559556", href: "tel:+233242559556", label: "Primary Line" },
     { display: "024557775", href: "tel:024557775", label: "Secondary Line" },
   ],
   whatsappNumber: "233242559556",
   whatsappDisplay: "0242559556",
+  email: "Newaidsafety@gmail.com",
+  emailHref: "mailto:Newaidsafety@gmail.com",
+  instagramUrl:
+    "https://www.instagram.com/newaidsafety?evlk=MTRqbTcwajRtaTl2dw==",
+  instagramHandle: "@newaidsafety",
+  address: "Newaid Safety, Amasaman - Accra, Ghana",
+  mapsUrl:
+    "https://www.google.com/maps/place/5%C2%B042'22.2%22N+0%C2%B018'18.0%22W/@5.7063506,-0.3080295,16.75z/data=!4m4!3m3!8m2!3d5.7061537!4d-0.3049897?hl=en&entry=ttu&g_ep=EgoyMDI2MTIxNS4wIKXMDSoASAFQAw%3D%3D",
+  mapsEmbedUrl:
+    "https://www.google.com/maps?q=5.7061537,-0.3049897&z=16&output=embed",
   placeholders: {
-    address: "Office address to be updated",
-    email: "Business email to be updated",
     hours: "Service hours to be confirmed",
   },
 } as const;
@@ -300,15 +308,12 @@ export const SERVICE_SELECT_OPTIONS = [
   "CCTV Camera Installation",
   "Electric Fence Installation",
   "Automated Gate Installation",
-  "Multiple Security Services",
-  "General Security Enquiry",
+  "General Enquiry",
 ] as const;
 
 export const PROPERTY_TYPE_OPTIONS = [
-  "Residential Home",
-  "Apartment / Estate",
-  "Office / Corporate Building",
-  "Retail Shop / Commercial Space",
-  "Warehouse / Industrial Facility",
-  "Other Property",
+  "Residential",
+  "Commercial",
+  "Industrial",
+  "Other",
 ] as const;

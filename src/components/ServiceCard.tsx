@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import type { ServiceItem } from "@/lib/constants";
+import { WhatsAppServiceButton } from "./WhatsAppServiceButton";
 
 interface ServiceCardProps {
   service: ServiceItem;
@@ -33,7 +34,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           {service.cardDescription}
         </p>
 
-        <div className="mt-6 border-t border-slate-100 pt-4 dark:border-slate-800">
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-4 dark:border-slate-800">
           <Link
             href={`/services#${service.id}`}
             className="inline-flex items-center gap-2 text-sm font-semibold text-royal transition-colors hover:text-brand-red dark:text-blue-400 dark:hover:text-brand-red"
@@ -41,6 +42,13 @@ export function ServiceCard({ service }: ServiceCardProps) {
             Learn More
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
           </Link>
+
+          <WhatsAppServiceButton
+            service={service.title}
+            label="WhatsApp"
+            variant="subtle"
+            size="sm"
+          />
         </div>
       </div>
     </article>

@@ -6,18 +6,18 @@ import {
   Loader2,
   CheckCircle2,
   AlertCircle,
-  MessageCircle,
   Phone,
 } from "lucide-react";
 import { BUSINESS, SERVICE_SELECT_OPTIONS } from "@/lib/constants";
 import { buildContactWhatsAppUrl } from "@/lib/whatsapp";
+import { WhatsAppIcon } from "./FloatingWhatsApp";
 
 interface ContactFormData {
   fullName: string;
   phone: string;
   email: string;
   service: string;
-  location: string;
+  subject: string;
   message: string;
 }
 
@@ -26,7 +26,7 @@ interface FormErrors {
   phone?: string;
   email?: string;
   service?: string;
-  location?: string;
+  subject?: string;
   message?: string;
 }
 
@@ -41,7 +41,7 @@ const INITIAL_DATA: ContactFormData = {
   phone: "",
   email: "",
   service: SERVICE_SELECT_OPTIONS[0],
-  location: "",
+  subject: "",
   message: "",
 };
 
@@ -72,8 +72,8 @@ export function ContactForm() {
     if (!data.service.trim()) {
       nextErrors.service = "Please select a service.";
     }
-    if (!data.location.trim() || data.location.trim().length < 2) {
-      nextErrors.location = "Please enter the property location.";
+    if (!data.subject.trim() || data.subject.trim().length < 3) {
+      nextErrors.subject = "Please enter a short subject for your enquiry.";
     }
     if (!data.message.trim() || data.message.trim().length < 10) {
       nextErrors.message =
@@ -209,7 +209,7 @@ export function ContactForm() {
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-xs transition-colors hover:bg-[#1EBE5D]"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-4 w-4" />
                   Send Enquiry on WhatsApp
                 </a>
                 <a
@@ -349,26 +349,26 @@ export function ContactForm() {
 
       <div>
         <label
-          htmlFor="contact-location"
+          htmlFor="contact-subject"
           className="block text-sm font-semibold text-navy dark:text-slate-200"
         >
-          Property Location <span className="text-brand-red">*</span>
+          Subject <span className="text-brand-red">*</span>
         </label>
         <input
-          id="contact-location"
-          name="location"
+          id="contact-subject"
+          name="subject"
           type="text"
           required
-          value={formData.location}
+          value={formData.subject}
           onChange={handleChange}
-          aria-invalid={Boolean(errors.location)}
-          aria-describedby={errors.location ? "contact-location-err" : undefined}
-          placeholder="City, suburb, or area"
+          aria-invalid={Boolean(errors.subject)}
+          aria-describedby={errors.subject ? "contact-subject-err" : undefined}
+          placeholder="e.g. CCTV installation enquiry for my residence"
           className={INPUT_CLASS}
         />
-        {errors.location && (
-          <p id="contact-location-err" className="mt-1.5 text-xs font-medium text-brand-red">
-            {errors.location}
+        {errors.subject && (
+          <p id="contact-subject-err" className="mt-1.5 text-xs font-medium text-brand-red">
+            {errors.subject}
           </p>
         )}
       </div>
@@ -389,7 +389,7 @@ export function ContactForm() {
           onChange={handleChange}
           aria-invalid={Boolean(errors.message)}
           aria-describedby={errors.message ? "contact-message-err" : undefined}
-          placeholder="Tell us about your property and security requirements..."
+          placeholder="Tell us about your property, location, and security requirements..."
           className={INPUT_CLASS}
         />
         {errors.message && (
